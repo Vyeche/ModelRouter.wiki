@@ -25,7 +25,7 @@ tail -n 20 ~/.local/state/model-router/batch/mcp-calls.log
 
 ## "Strata: busy, used by …"
 
-Not an error. Someone holds a strata-gate turn (a batch job, AI Git Bot, the PS4, `strata-ask`, a switch). Batch jobs wait their turn. "busy" also shows between two requests of the same caller. If it stays busy for a long time with the same name, look at `strata-gate status` (seconds held) and tell Vye; don't kill other people's processes.
+Not an error. Someone holds a strata-gate turn (a batch job, AI Git Bot, `strata-ask`, a switch). Batch jobs wait their turn. "busy" also shows between two requests of the same caller. If it stays busy for a long time with the same name, look at `strata-gate status` (seconds held) and tell Vye; don't kill other people's processes.
 
 ## A follow-up didn't continue the chain
 
@@ -83,7 +83,7 @@ Thinking probably used the whole budget. Resubmit with a larger `max_tokens`, or
 1. It reviews only when **StrataBot is a requested reviewer** or someone writes **@StrataBot** in a comment. New PRs and pushes don't trigger it.
 2. The repo needs StrataBot as a **collaborator**, otherwise it can't be requested.
 3. Strata must be up. Check `strata-gate status` on my-pc: is Strata `down` or `switching`? A /v1 call waits up to 300 s for a turn, then gets 503.
-4. The `ai-git-bot` container on TrueNAS (Portainer) must be running. Check its logs read-only (portainer-pilot `containers` logs). Don't restart it without Vye.
+4. The `ai-git-bot` container must be running. Check its logs read-only. Don't restart it without Vye.
 5. Batch jobs never show its work. Look at the dashboard's Strata activity box or `strata-gate status` for "AI Gitbot".
 
 ## Dashboard won't open or sign-in loops

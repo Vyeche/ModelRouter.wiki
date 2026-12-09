@@ -17,11 +17,10 @@ This wiki is for Vye and for AI chats (Claude Code, OMP, OpenCode) that use it. 
                                             │
                                             └─ cloud_ok jobs only ─► omp -p ─► NVIDIA, then OpenRouter free
 
- AI Git Bot (StrataBot, TrueNAS) ─► strata-relay (my-pc tailnet :8090) ─► strata-gate ─► Strata
- PS4 session ─────────────────────► strata-relay ─────────────────────────► strata-gate ─► Strata
+ AI Git Bot (StrataBot) ─────────► strata-relay (my-pc tailnet :8090) ─► strata-gate ─► Strata
 ```
 
-- Everything that uses Strata through strata-gate waits its turn: batch jobs, AI Git Bot, the PS4, `strata-ask`, model switches.
+- Everything that uses Strata through strata-gate waits its turn: batch jobs, AI Git Bot, `strata-ask`, model switches.
 - Callers that talk to `:8160` directly skip the gate. Nothing here can see or stop them.
 - Nothing here loads, unloads or switches a model. Switching stays with Vye.
 

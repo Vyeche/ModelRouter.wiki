@@ -8,7 +8,7 @@ Everything that uses Strata through the gate takes a **turn**:
 
 | Kind | Who uses it | Behaviour |
 |---|---|---|
-| `job` | batch jobs, `strata-ask`, strata-relay callers (AI Git Bot, PS4), StrataPilot `ask` | Many jobs can hold a turn at once (shared). |
+| `job` | batch jobs, `strata-ask`, strata-relay callers (AI Git Bot), StrataPilot `ask` | Many jobs can hold a turn at once (shared). |
 | `switch` | model changes (`strata-model …` re-runs itself through the gate) | Blocks new jobs, waits until every running job has ended and Strata reports idle, then runs. |
 | `hold` | long tests or tuning | Like switch. |
 
@@ -59,7 +59,7 @@ When a turn ends, one JSON line goes to `$XDG_RUNTIME_DIR/strata-gate/history.js
 
 ```
 Gitea PR (StrataBot requested as reviewer, or "@StrataBot" in a comment)
-  → ai-git-bot container on TrueNAS (Portainer), Gitea account StrataBot
+  → the ai-git-bot container (on another local server), Gitea account StrataBot
   → strata-relay on my-pc (tailnet address, port 8090; OpenAI-compatible /v1/chat/completions)
   → strata-gate job turn ("AI Gitbot") → Strata
 ```
@@ -69,8 +69,6 @@ Gitea PR (StrataBot requested as reviewer, or "@StrataBot" in a comment)
 - strata-relay: each caller has its own token (only a hash is stored on my-pc); only listed tailnet addresses are allowed; `max_tokens` capped (4000 on /v1); a /v1 call waits up to 300 s for a turn, then gets 503 (never a hang). There is no route that switches or stops models.
 - The bot reviews only when StrataBot is a requested reviewer or is @mentioned. New PRs and pushes don't trigger it. The repo needs StrataBot as a collaborator before it can be requested.
 - **Treat its reviews as a quick sanity pass, not a real review.** Local models found at most 3 of 10 real bugs; use Claude (or CodeRabbit) for real reviews.
-
-The PS4 session uses the same relay (`POST /ask`, waits up to 120 s).
 
 ## What isn't covered
 
