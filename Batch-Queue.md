@@ -1,6 +1,6 @@
 # Batch queue
 
-One queue for side jobs on my-pc. A chat submits a job, gets an id at once, keeps working, and collects the answer later. Source: `batch_queue.py` (its module docstring has the rules).
+One queue for side jobs on your PC. A chat submits a job, gets an id at once, keeps working, and collects the answer later. Source: `batch_queue.py` (its module docstring has the rules).
 
 Good jobs: drafts, summarising a long log or file, filtering many small items, narrow yes/no image checks. Check what comes back. Not for: code reviews (refused), security calls, anything where one wrong answer is costly.
 
@@ -42,7 +42,7 @@ CLI exit codes: `submit` 0 = queued (id on stdout), 3 = not queued (refused or f
 4. **No guess** (most drafts and summaries) → any loaded local model takes it.
 5. **No tested local model fits** (for example input over 128K) → the job fails at submit, unless `cloud_ok` is set and it has no images.
 
-`queue` shows what each job is waiting for and how many jobs wait per model, so Vye can judge whether a switch is worth it.
+`queue` shows what each job is waiting for and how many jobs wait per model, so you can judge whether a switch is worth it.
 
 ## How jobs run
 

@@ -32,7 +32,7 @@ So the next model (or the next chat) can carry the work on without the whole con
 
 **Submit the follow-up only after the first job's id has come back.**
 
-Never send the first `submit` and the follow-up `submit` in the same set of parallel tool calls. The follow-up needs the real id. On 2026-12-08 OpenCode sent both in parallel; the second went without `continue_from` and ran with no context. The server now refuses unknown argument names and logs each call (see [Clients](Clients)), and the tool text says this rule plainly.
+Never send the first `submit` and the follow-up `submit` in the same set of parallel tool calls. The follow-up needs the real id. A client that sends both at once gets a follow-up without `continue_from`, which runs with no context. The server refuses unknown argument names and logs each call (see [Clients](Clients)), and the tool text says this rule plainly.
 
 ## The cloud rule
 
@@ -56,7 +56,7 @@ Step 1:
 {"name": "submit", "arguments": {
   "prompt": "Read the attached log and list every dataset whose backup failed, with the error line.",
   "description": "Find failed datasets in last night's backup log",
-  "file_paths": ["/home/you/logs/backup-2026-12-08.log"]}}
+  "file_paths": ["/home/you/logs/backup.log"]}}
 ```
 
 Reply: `Queued as job 44f38ae14757, waiting for any loaded model. … collect it with result (job_id 44f38ae14757).`

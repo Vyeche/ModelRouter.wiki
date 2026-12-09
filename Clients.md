@@ -1,6 +1,6 @@
 # Clients
 
-Three chat clients use the `model-router` MCP server on my-pc. All three were checked end to end on 2026-12-08 (submit, chained submit with `continue_from`, result, queue).
+Three chat clients can use the `model-router` MCP server: Claude Code, OMP and OpenCode. All three work end to end (submit, chained submit with `continue_from`, result, queue).
 
 The server is `mcp_server.py` in the ModelRouter checkout: newline-delimited JSON-RPC on stdin/stdout, standard library only. Tools: `advise`, `submit`, `result`, `queue`, `cancel`.
 

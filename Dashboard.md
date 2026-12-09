@@ -6,19 +6,19 @@ A web page that shows the batch queue and who is using Strata. Source: `dashboar
 
 | From | URL | Sign-in |
 |---|---|---|
-| my-pc itself | http://127.0.0.1:8170 | none |
-| the tailnet | http://my-pc:8170 (or my-pc's Tailscale IP, port 8170) | once per device, with the token |
+| your PC itself | http://127.0.0.1:8170 | none |
+| the tailnet | http://your-pc:8170 (or your PC's Tailscale IP, port 8170) | once per device, with the token |
 
-- The token is in `~/.config/model-router/dashboard-token` on my-pc (made on first run, mode 600). Read it there; never paste it into a chat, log or issue.
+- The token is in `~/.config/model-router/dashboard-token` on your PC (made on first run, mode 600). Read it there; never paste it into a chat, log or issue.
 - After sign-in the browser keeps an HttpOnly, SameSite=Strict cookie for 30 days.
 - The tailnet address is bound only if Tailscale is up when the dashboard starts. If it came up later, restart the dashboard.
 - `--local-only` skips the tailnet address.
 
-Request checks: the Host header must be one of my-pc's own names (no DNS rebinding). Actions also need a matching Origin and the custom header `X-Batch-Dashboard: 1`, and a signed-in session from the tailnet.
+Request checks: the Host header must be one of your PC's own names (no DNS rebinding). Actions also need a matching Origin and the custom header `X-Batch-Dashboard: 1`, and a signed-in session from the tailnet.
 
 ## Service
 
-User service `model-router-dashboard` (unit file `systemd/model-router-dashboard.service` in the repo). Installed on my-pc 2026-12-08; starts at login.
+User service `model-router-dashboard` (unit file `systemd/model-router-dashboard.service` in the repo). Once enabled, it starts at login.
 
 | Do | Command | Or with systemctl |
 |---|---|---|

@@ -15,7 +15,7 @@ tail -n 20 ~/.local/state/model-router/batch/mcp-calls.log
 ## A job is stuck "waiting"
 
 1. `model-router batch result <id>` and read "Waiting for …":
-   - **"one of: …"** — the job needs one of those models; something else is loaded. It waits (up to 12 h) until Vye loads one. Nothing here switches. With `cloud_ok` it goes to the cloud after 5 min.
+   - **"one of: …"** — the job needs one of those models; something else is loaded. It waits (up to 12 h) until you load one. Nothing here switches. With `cloud_ok` it goes to the cloud after 5 min.
    - **"any loaded model"** — check `model-router status`: is anything loaded at all? Is Strata `down`?
    - **"nothing local fits"** — only the cloud can take it (`cloud_ok`).
    - **"earlier job <id> to finish" / "…'s handoff note"** — it's a follow-up. Check that job.
@@ -25,7 +25,7 @@ tail -n 20 ~/.local/state/model-router/batch/mcp-calls.log
 
 ## "Strata: busy, used by …"
 
-Not an error. Someone holds a strata-gate turn (a batch job, AI Git Bot, `strata-ask`, a switch). Batch jobs wait their turn. "busy" also shows between two requests of the same caller. If it stays busy for a long time with the same name, look at `strata-gate status` (seconds held) and tell Vye; don't kill other people's processes.
+Not an error. Someone holds a strata-gate turn (a batch job, AI Git Bot, `strata-ask`, a switch). Batch jobs wait their turn. "busy" also shows between two requests of the same caller. If it stays busy for a long time with the same name, look at `strata-gate status` (seconds held) and ask whoever runs that caller; don't kill other people's processes.
 
 ## A follow-up didn't continue the chain
 
@@ -82,15 +82,15 @@ Thinking probably used the whole budget. Resubmit with a larger `max_tokens`, or
 
 1. It reviews only when **StrataBot is a requested reviewer** or someone writes **@StrataBot** in a comment. New PRs and pushes don't trigger it.
 2. The repo needs StrataBot as a **collaborator**, otherwise it can't be requested.
-3. Strata must be up. Check `strata-gate status` on my-pc: is Strata `down` or `switching`? A /v1 call waits up to 300 s for a turn, then gets 503.
-4. The `ai-git-bot` container must be running. Check its logs read-only. Don't restart it without Vye.
+3. Strata must be up. Check `strata-gate status` on your PC: is Strata `down` or `switching`? A /v1 call waits up to 300 s for a turn, then gets 503.
+4. The `ai-git-bot` container must be running. Check its logs read-only. Restart it only if you run it.
 5. Batch jobs never show its work. Look at the dashboard's Strata activity box or `strata-gate status` for "AI Gitbot".
 
 ## Dashboard won't open or sign-in loops
 
-- On my-pc use http://127.0.0.1:8170 (no sign-in). `model-router batch service status` / `logs`.
+- On your PC use http://127.0.0.1:8170 (no sign-in). `model-router batch service status` / `logs`.
 - From the tailnet: the dashboard binds the tailnet address only if Tailscale was up when it started. `model-router batch service restart` (it doesn't affect jobs).
-- Sign-in: the token is in `~/.config/model-router/dashboard-token` on my-pc. Test sign-in in a real browser, not only curl (browsers send Origin/Referer differently).
+- Sign-in: the token is in `~/.config/model-router/dashboard-token` on your PC. Test sign-in in a real browser, not only curl (browsers send Origin/Referer differently).
 - "Address in use" in the logs: another copy is on port 8170. Stop only that copy, by its own PID.
 
 ## A job overlapped with someone else's Strata use

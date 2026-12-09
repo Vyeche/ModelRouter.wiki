@@ -60,13 +60,13 @@ When a turn ends, one JSON line goes to `$XDG_RUNTIME_DIR/strata-gate/history.js
 ```
 Gitea PR (StrataBot requested as reviewer, or "@StrataBot" in a comment)
   → the ai-git-bot container (on another local server), Gitea account StrataBot
-  → strata-relay on my-pc (tailnet address, port 8090; OpenAI-compatible /v1/chat/completions)
+  → strata-relay on your PC (tailnet address, port 8090; OpenAI-compatible /v1/chat/completions)
   → strata-gate job turn ("AI Gitbot") → Strata
 ```
 
 - It does **not** use the batch queue, so it never shows as a batch job. It shows in `strata-gate status`, the dashboard's Strata activity box, and the `queue` Strata line.
-- It waits its turn like everyone. In a test on 2026-12-08 the bot held Strata 16–17 s; a batch job submitted meanwhile showed "in line" and got Strata the second the bot was done.
-- strata-relay: each caller has its own token (only a hash is stored on my-pc); only listed tailnet addresses are allowed; `max_tokens` capped (4000 on /v1); a /v1 call waits up to 300 s for a turn, then gets 503 (never a hang). There is no route that switches or stops models.
+- It waits its turn like everyone. In a test the bot held Strata 16–17 s; a batch job submitted meanwhile showed "in line" and got Strata the second the bot was done.
+- strata-relay: each caller has its own token (only a hash is stored on your PC); only listed tailnet addresses are allowed; `max_tokens` capped (4000 on /v1); a /v1 call waits up to 300 s for a turn, then gets 503 (never a hang). There is no route that switches or stops models.
 - The bot reviews only when StrataBot is a requested reviewer or is @mentioned. New PRs and pushes don't trigger it. The repo needs StrataBot as a collaborator before it can be requested.
 - **Treat its reviews as a quick sanity pass, not a real review.** Local models found at most 3 of 10 real bugs; use Claude (or CodeRabbit) for real reviews.
 

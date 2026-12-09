@@ -1,6 +1,6 @@
 # ModelRouter wiki
 
-ModelRouter does two things on my-pc:
+ModelRouter does two things on your PC:
 
 1. **Advice.** It says which local model (Strata or Lemonade) suits a kind of job, from AI Model Lab's scores. It never switches models.
 2. **Batch queue.** A chat hands over a side job, keeps working, and collects the answer later. The job waits until a model that suits it is loaded, then runs through strata-gate. With `cloud_ok`, NVIDIA (then OpenRouter free) may take it.
@@ -17,12 +17,12 @@ This wiki is for Vye and for AI chats (Claude Code, OMP, OpenCode) that use it. 
                                             │
                                             └─ cloud_ok jobs only ─► omp -p ─► NVIDIA, then OpenRouter free
 
- AI Git Bot (StrataBot) ─────────► strata-relay (my-pc tailnet :8090) ─► strata-gate ─► Strata
+ AI Git Bot (StrataBot) ─────────► strata-relay (your PC, tailnet :8090) ─► strata-gate ─► Strata
 ```
 
 - Everything that uses Strata through strata-gate waits its turn: batch jobs, AI Git Bot, `strata-ask`, model switches.
 - Callers that talk to `:8160` directly skip the gate. Nothing here can see or stop them.
-- Nothing here loads, unloads or switches a model. Switching stays with Vye.
+- Nothing here loads, unloads or switches a model. Switching stays with you.
 
 ## Pages
 
