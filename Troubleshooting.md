@@ -1,0 +1,98 @@
+# Troubleshooting
+
+Symptom → what to check. Read-only checks first. Don't restart Strata, Lemonade or strata-relay to "fix" a queue: they're shared, and the queue recovers by itself.
+
+Useful read-only commands:
+
+```
+model-router batch list                      # jobs, what each waits for, Strata line at the top
+model-router batch result <id>               # one job: status, "Waiting for …", "Last try: …", error
+model-router status                          # what Strata and Lemonade have loaded
+strata-gate status                           # who holds a gate turn: using / in line / waiting
+tail -n 20 ~/.local/state/model-router/batch/mcp-calls.log
+```
+
+## A job is stuck "waiting"
+
+1. `model-router batch result <id>` and read "Waiting for …":
+   - **"one of: …"** — the job needs one of those models; something else is loaded. It waits (up to 12 h) until Vye loads one. Nothing here switches. With `cloud_ok` it goes to the cloud after 5 min.
+   - **"any loaded model"** — check `model-router status`: is anything loaded at all? Is Strata `down`?
+   - **"nothing local fits"** — only the cloud can take it (`cloud_ok`).
+   - **"earlier job <id> to finish" / "…'s handoff note"** — it's a follow-up. Check that job.
+2. "Last try: …" says why the last attempt went back to waiting (server down, switch in progress, guard 503, different model loaded, another question being answered). The pause doubles from 30 s to 10 min, so a job can sit a few minutes after the cause is gone.
+3. `strata-gate status`: someone else may be using Strata (a long AI Git Bot review, a hold, a switch). The job waits its turn.
+4. Is the dispatcher running? Any `submit`, `result` or `list` restarts it if it died. Running `model-router batch list` once is enough.
+
+## "Strata: busy, used by …"
+
+Not an error. Someone holds a strata-gate turn (a batch job, AI Git Bot, the PS4, `strata-ask`, a switch). Batch jobs wait their turn. "busy" also shows between two requests of the same caller. If it stays busy for a long time with the same name, look at `strata-gate status` (seconds held) and tell Vye; don't kill other people's processes.
+
+## A follow-up didn't continue the chain
+
+Symptom: step 2 answered as if it had no context ("which causes do you mean?").
+
+1. `model-router batch result <step2 id>`: does it show "[step 2 of chain …: continues job …]"? If not, it was submitted **without** `continue_from`.
+2. `mcp-calls.log`: find the step-2 `submit`. Does `keys` include `continue_from`? Did both submits arrive in the same second? That means the client sent them in parallel before step 1 had an id.
+3. Fix: submit step 1, wait for its id, then submit step 2 with `continue_from` set to that id. See [Handoff Notes and Chains](Handoff-Notes-and-Chains).
+4. An "unknown argument(s)" error means a misspelt name (e.g. `continueFrom`). Use the names the error lists.
+
+## Follow-up failed: "earlier job … failed/expired/cancelled"
+
+The job it continued ended badly, so there was nothing to continue from. Fix or rerun step 1 (`model-router batch retry <id>`), then submit the follow-up again with the new id.
+
+## Follow-up refused: "submitted without cloud_ok"
+
+The earlier job was local-only, so its content can't go to the cloud through a chain. Submit the follow-up without `cloud_ok`.
+
+## Nothing in mcp-calls.log
+
+- The file is in the batch folder: `~/.local/state/model-router/batch/mcp-calls.log` (or `$MODEL_ROUTER_BATCH_DIR`). If the client sets `MODEL_ROUTER_BATCH_DIR`, it's there instead.
+- The client may run an old copy of the server, from before the log existed. Restart the client: Claude Code and OMP at their next session start; OpenCode needs `opencode service restart`.
+- The client may not have the server at all. Check its config (see [Clients](Clients)).
+
+## OpenCode doesn't see new model-router code
+
+Run `opencode service restart`. The OpenCode service keeps its MCP servers; restarting the terminal app doesn't reload them. `opencode mcp list` from another folder saying "No MCP servers configured" is not the problem; ignore it.
+
+## "unknown argument(s) …"
+
+The client sent a name the tool doesn't take. Call again with the names in the error. For OMP, call the device with one JSON object as content (see [Clients](Clients)).
+
+## "add a description …"
+
+MCP `submit` needs `description`: one line in your own words saying what the job is for.
+
+## "… already has 6 unfinished jobs"
+
+Per-caller limit. Collect (`result`) or cancel some first. The caller name is the session folder or `MODEL_ROUTER_WHO`.
+
+## Job "refused": not run, do it with Claude
+
+The prompt looked like a code review. Local models are too weak at reviews. If it isn't a review (e.g. "summarise this diff"), reword it without review/audit wording.
+
+## Job failed: "the model returned an empty answer"
+
+Thinking probably used the whole budget. Resubmit with a larger `max_tokens`, or with `think` on.
+
+## Cloud job keeps waiting
+
+`result` shows "cloud unavailable (…)" in "Last try". All cloud models failed or are skipped (see the dashboard's skip list, or `cloud-skip.json` in the batch folder). It tries again after 10 min to 6 h; a local model may still take it meanwhile.
+
+## StrataBot didn't review a PR
+
+1. It reviews only when **StrataBot is a requested reviewer** or someone writes **@StrataBot** in a comment. New PRs and pushes don't trigger it.
+2. The repo needs StrataBot as a **collaborator**, otherwise it can't be requested.
+3. Strata must be up. Check `strata-gate status` on my-pc: is Strata `down` or `switching`? A /v1 call waits up to 300 s for a turn, then gets 503.
+4. The `ai-git-bot` container on TrueNAS (Portainer) must be running. Check its logs read-only (portainer-pilot `containers` logs). Don't restart it without Vye.
+5. Batch jobs never show its work. Look at the dashboard's Strata activity box or `strata-gate status` for "AI Gitbot".
+
+## Dashboard won't open or sign-in loops
+
+- On my-pc use http://127.0.0.1:8170 (no sign-in). `model-router batch service status` / `logs`.
+- From the tailnet: the dashboard binds the tailnet address only if Tailscale was up when it started. `model-router batch service restart` (it doesn't affect jobs).
+- Sign-in: the token is in `~/.config/model-router/dashboard-token` on my-pc. Test sign-in in a real browser, not only curl (browsers send Origin/Referer differently).
+- "Address in use" in the logs: another copy is on port 8170. Stop only that copy, by its own PID.
+
+## A job overlapped with someone else's Strata use
+
+Something called Strata directly on `:8160` without strata-gate. The gate can't see or stop those calls. See [Strata Gate and Activity](Strata-Gate-and-Activity).
