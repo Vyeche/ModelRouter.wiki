@@ -28,6 +28,7 @@ This wiki is for you and for the AI agents (Claude Code, OMP, OpenCode) that use
 
 | Page | What it covers |
 |---|---|
+| [Getting Started](Getting-Started) | a fresh download without Strata: install, add a server, first job, connect a chat |
 | [Batch Queue](Batch-Queue) | submit, result, list, cancel, move, retry; how jobs are matched; waiting, retries, expiry, limits, cloud, refusals |
 | [Handoff Notes and Chains](Handoff-Notes-and-Chains) | handoff notes, `continue_from`, the order rule, the cloud rule, how long things are kept, examples |
 | [Clients](Clients) | how Claude Code, OMP and OpenCode connect; caller names; known quirks; `mcp-calls.log` |

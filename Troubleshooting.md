@@ -50,6 +50,10 @@ The earlier job was local-only, so its content can't go to the cloud through a c
 - The client may run an old copy of the server, from before the log existed. Restart the client: Claude Code and OMP at their next session start; OpenCode needs `opencode service restart`.
 - The client may not have the server at all. Check its config (see [Clients](Clients)).
 
+## A fix or a new tool doesn't show up in a chat
+
+A chat's connector keeps the code it started with. After an update its replies end with "Model Router was updated after this chat connected". Reconnect the connector (Claude Code: `/mcp`). Until then `model-router batch …` in a terminal runs the new code. Seen in practice: follow-ups sent through an old connector didn't get the earlier job's files; the same follow-up from a terminal did.
+
 ## OpenCode doesn't see new model-router code
 
 Run `opencode service restart`. The OpenCode service keeps its MCP servers; restarting the terminal app doesn't reload them. `opencode mcp list` from another folder saying "No MCP servers configured" is not the problem; ignore it.

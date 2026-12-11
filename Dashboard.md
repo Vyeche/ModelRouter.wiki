@@ -1,6 +1,6 @@
 # Dashboard
 
-A web page that shows the batch queue and who is using Strata. Source: `dashboard.py`. Standard library only. It never switches models. (The page layout may change; what it shows and the commands below stay the same.)
+The page is titled **Model Router**. A web page that shows the batch queue and who is using Strata. Source: `dashboard.py`. Standard library only. It never switches models. (The page layout may change; what it shows and the commands below stay the same.)
 
 ## Open it
 
@@ -32,7 +32,7 @@ User service `model-router-dashboard` (unit file `systemd/model-router-dashboard
 First install:
 
 ```
-cp systemd/model-router-dashboard.service ~/.config/systemd/user/
+sed "s|%h/ModelRouter|$PWD|" systemd/model-router-dashboard.service > ~/.config/systemd/user/model-router-dashboard.service
 systemctl --user daemon-reload
 systemctl --user enable --now model-router-dashboard
 ```
@@ -43,16 +43,19 @@ Run a copy by hand (for testing, on another port): `python3 -I dashboard.py --po
 
 ## What it shows
 
-- **Header:** what Strata and Lemonade have loaded, and "In use by …" while anyone holds a strata-gate turn.
+- **Queue tab count:** the Queue tab shows how many jobs are waiting or running, on every view.
+- **Marks:** a card on the Queue view with each model's average mark by kind of job, and a Marks section on the Stats page for the chosen range (good, mixed and poor; the reasons given; each model by kind of job).
+- **Header:** what Strata, Lemonade, the Ollama box and cloud have loaded, plus chips for added servers and a **Local only** switch. While anyone holds a strata-gate turn, it shows "In use by …". **Spare servers** is off by default; when on, added local servers can help run chat and code jobs.
 - **Strata activity:** who is using Strata now (any gate turn: batch jobs, AI Git Bot and other strata-relay callers, model switches), who is in line or waiting, and the last 15 turns that ended (how long each took, or why it gave up). See [Strata Gate and Activity](Strata-Gate-and-Activity).
-- **Live progress** for a job running on Strata: reading the prompt (tokens read of total), thinking, or writing the answer, with tokens and speed.
-- **Jobs** (tabs: waiting and running, finished, all). Each row has:
+- **Live progress:** jobs running on Strata, in the cloud, and on added servers show what they are doing (reading the prompt, thinking, or writing), with tokens and speed.
+- **Jobs** (tabs: waiting and running, finished, all). Each row has a bold **Local** (green) or **Cloud** (orange) label, and:
   - the one-line description (the submitter's own words; the start of the prompt, dimmer, if none was given);
   - who submitted it, its place in line, what it waits for or where it ran;
   - prompt, answer and handoff note;
   - its chain: step N, which job it continues, which jobs continue it.
 - **Waiting jobs per model**, with the loaded model marked, to judge whether a switch is worth it.
-- **Cloud:** the cloud order and the skip list (models skipped after 404/410/429).
+- **Limits and cloud:** queue limits, the cloud order and skip list (models skipped after 404/410/429).
+- **Settings:** local model orders, added servers and a Providers list for servers the queue can use. Use **Add a server** to add one. Added servers appear as chips and in the Chat, Code and Default local model orders.
 
 It refreshes every 4 s while the tab is visible. JSON for scripts: `GET /api/state` (same sign-in rules).
 
@@ -65,3 +68,27 @@ It refreshes every 4 s while the tab is visible. JSON for scripts: `GET /api/sta
 | finished | **Run again** (submits a copy as a new job) |
 
 Order only matters among the jobs the loaded model can run. The terminal equivalents are `model-router batch move ID top|up|down|bottom`, `cancel ID` and `retry ID`.
+
+**Local only** prevents jobs from going to the cloud, whatever their `cloud_ok` setting; jobs that need the cloud wait until it is turned off. A cloud call already underway finishes, but sends nothing more afterward.
+
+Added servers can show live thinking or writing progress, with tokens so far and speed. Their models appear in the local order; the **Spare servers** switch controls whether they help with chat and code jobs.
+
+**Job size on added servers.** The Providers list shows the context each server's model is loaded with. A job bigger than that is never offered to it; it runs on another model instead. See [Getting Started](Getting-Started).
+
+## Finding jobs
+
+Under the tabs on the Queue view:
+
+- **Search**: finds jobs by model, where they ran, kind of job, caller, description, id, or words in the prompt and answer. Every word typed must be in the job.
+- **Model type**: This PC, Ollama box, Added server or Cloud.
+- **Model** and **Kind**: one model by name, or one kind of job.
+- **From** and **Status**, as before.
+
+A line above the list says how many jobs match. The tab counts follow the filter and the page address keeps it, so a search can be bookmarked.
+
+## Limits: the routing switches
+
+- **Learn from marks** (on): poorly marked helper models stop getting the kind of job they do badly.
+- **Past this PC on poor marks** (off): the same for this PC's model, for jobs that already allow the cloud.
+- **Second look** (on): the model on this PC checks helper answers for "on task and complete".
+- **Redo failed answers** (off): a draft that fails the second look is done again by a stronger model.

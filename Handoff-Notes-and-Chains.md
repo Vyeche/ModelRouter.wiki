@@ -13,6 +13,9 @@ So the next model (or the next chat) can carry the work on without the whole con
 
 ## Follow-up jobs: `continue_from`
 
+- **Files carry over.** A follow-up that names no files gets the earlier job's files, if they still exist. Its prompt says which files it has, and says so when they are missing or when the earlier answer was cut off. Images are not carried: attach them again.
+- **Cut-off answers are flagged.** An answer that ran out of room is marked, and the note says so, so the next model doesn't treat it as finished.
+
 `continue_from=<job id>` (CLI `--continue-from ID`) makes a follow-up job.
 
 - It waits until the earlier job is `done` **and** its note is written. `result` and `queue` show "waiting for earlier job <id> to finish" or "earlier job <id>'s handoff note".
