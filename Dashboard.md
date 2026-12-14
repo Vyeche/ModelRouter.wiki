@@ -13,6 +13,7 @@ The page is titled **Model Router**. A web page that shows the batch queue and w
 - After sign-in the browser keeps an HttpOnly, SameSite=Strict cookie for 30 days.
 - The tailnet address is bound only if Tailscale is up when the dashboard starts. If it came up later, restart the dashboard.
 - `--local-only` skips the tailnet address.
+- The hub's dashboard on a home server asks everyone to sign in, with the hub's own `dashboard-token` file. See [Hub and Other Machines](Hub-and-Other-Machines).
 
 Request checks: the Host header must be one of your PC's own names (no DNS rebinding). Actions also need a matching Origin and the custom header `X-Batch-Dashboard: 1`, and a signed-in session from the tailnet.
 
@@ -43,6 +44,8 @@ Run a copy by hand (for testing, on another port): `python3 -I dashboard.py --po
 
 ## What it shows
 
+- **Which dashboard:** a badge by the title says **This PC** on a PC's own dashboard and **Hub server** on the hub's (see [Hub and Other Machines](Hub-and-Other-Machines)). The browser tab's name says the same.
+- **Servers page:** every server the queue can use, grouped by machine: Strata and Lemonade with their readings, added servers, and what each is running. On the hub it lists each machine from its last report, with when it was last seen.
 - **Queue tab count:** the Queue tab shows how many jobs are waiting or running, on every view.
 - **Marks:** a card on the Queue view with each model's average mark by kind of job, and a Marks section on the Stats page for the chosen range (good, mixed and poor; the reasons given; each model by kind of job).
 - **Header:** what Strata, Lemonade, the Ollama box and cloud have loaded, plus chips for added servers and a **Local only** switch. While anyone holds a strata-gate turn, it shows "In use by …". **Spare servers** is off by default; when on, added local servers can help run chat and code jobs.

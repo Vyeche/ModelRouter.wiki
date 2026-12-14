@@ -5,6 +5,8 @@ ModelRouter does two things on your PC:
 1. **Advice.** It says which local model (Strata or Lemonade) suits a kind of job, from AI Model Lab's scores. It never switches models.
 2. **Batch queue.** A chat hands over a side job, keeps working, and collects the answer later. The job waits until a model that suits it is loaded, then runs through strata-gate. With `cloud_ok`, NVIDIA (then OpenRouter free) may take it.
 
+Chats on other machines can use it too, through a **front door** or a **hub** on an always-on home server: see [Hub and Other Machines](Hub-and-Other-Machines).
+
 This wiki is for you and for the AI agents (Claude Code, OMP, OpenCode) that use it. The code is the truth; the [README](https://github.com/Vyeche/ModelRouter#readme) has the full command list.
 
 ## How the pieces fit
@@ -34,6 +36,7 @@ This wiki is for you and for the AI agents (Claude Code, OMP, OpenCode) that use
 | [Clients](Clients) | how Claude Code, OMP and OpenCode connect; caller names; known quirks; `mcp-calls.log` |
 | [Strata Gate and Activity](Strata-Gate-and-Activity) | turns, one question at a time, "using" vs "in line", history, the AI Git Bot path |
 | [Dashboard](Dashboard) | URLs, sign-in, service commands, what each part shows |
+| [Hub and Other Machines](Hub-and-Other-Machines) | the front door and the hub on a home server, other machines lending their servers, the home server datasets tested on TrueNAS |
 | [Troubleshooting](Troubleshooting) | symptoms and what to check |
 
 ## Where things live

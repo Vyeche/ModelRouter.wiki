@@ -100,3 +100,25 @@ Thinking probably used the whole budget. Resubmit with a larger `max_tokens`, or
 ## A job overlapped with someone else's Strata use
 
 Something called Strata directly on `:8160` without strata-gate. The gate can't see or stop those calls. See [Strata Gate and Activity](Strata-Gate-and-Activity).
+
+## Hub: another machine's server never gets a job
+
+- **Spare servers** must be on twice: on that machine's own dashboard, and on the hub's. The hub's switch lets it use added servers at all.
+- The machine's worker must be running and connected: its log says `worker: hub at …`. The hub's Servers page shows the machine and when it was last seen.
+- A job goes there only when it names the server (`prov-<server>@<machine>/<model>`), or when nothing local has started it within 60 seconds. Code reviews, tools jobs and images never go there.
+
+## Hub: "model 'prov-…@…' isn't set up here"
+
+- Check the name: `prov-<server id>@<machine>/<model>`, with the model exactly as that server lists it.
+- The machine must have reported in the last few minutes. If it was just started, wait for its first report.
+- Older hub code only knew its own saved servers here; update the hub's code.
+
+## "that is Lemonade's address, already set up as a built-in server"
+
+An added server at `127.0.0.1:13305` clashes with Model Router's own Lemonade. If that machine's Lemonade should lend itself to the hub, add it at the machine's tailnet address instead.
+
+## Hub: can't sign in to its dashboard
+
+- The token is the hub's own `dashboard-token`, in its secrets folder on the home server. Only the hub's user and root can read it: read it in the home server shell as root, or in the dashboard container's console.
+- The dashboard answers only on the addresses in `MR_DASH_HOSTS`. Open it by exactly that address and port.
+- The badge by the title tells the two dashboards apart: **Hub server** or **This PC**.

@@ -68,6 +68,15 @@ Other OpenCode notes:
 - The service keeps one model-router server per workspace. That's normal, not a leak.
 - `opencode mcp list` run from another folder prints "No MCP servers configured". Ignore it.
 
+## From another machine
+
+A chat on another machine reaches the queue over HTTP instead: through the **front door** (the GPU PC's queue) or the **hub** (a queue on the home server that keeps jobs while the PC is off). Each chat gets its own token. On both, files go as copies (`file_copies`), never paths. See [Hub and Other Machines](Hub-and-Other-Machines).
+
+```
+claude mcp add --transport http model-router-hub http://<hub address>:<hub port>/mcp \
+  --header "Authorization: Bearer <this chat's token>"
+```
+
 ## Caller names
 
 Each job records who submitted it (`who`). It is:
