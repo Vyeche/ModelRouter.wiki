@@ -117,6 +117,14 @@ Something called Strata directly on `:8160` without strata-gate. The gate can't 
 
 An added server at `127.0.0.1:13305` clashes with Model Router's own Lemonade. If that machine's Lemonade should lend itself to the hub, add it at the machine's tailnet address instead.
 
+## Test says "connection refused"
+
+The address was reached, but nothing listens there. Tailscale isn't blocking it: the machine turned the connection away.
+
+- Many servers listen only on `127.0.0.1` of their own machine. Strata does. From the same PC, use `http://127.0.0.1:<port>/v1`; the message suggests it when the address is this PC's own.
+- From another machine (or the hub), the server must listen on that address or on `0.0.0.0`.
+- The hub never needs Strata's or Lemonade's address: the GPU PC dials in and runs those jobs itself.
+
 ## Hub: can't sign in to its dashboard
 
 - The token is the hub's own `dashboard-token`, in its secrets folder on the home server. Only the hub's user and root can read it: read it in the home server shell as root, or in the dashboard container's console.

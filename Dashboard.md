@@ -58,7 +58,8 @@ Run a copy by hand (for testing, on another port): `python3 -I dashboard.py --po
   - its chain: step N, which job it continues, which jobs continue it.
 - **Waiting jobs per model**, with the loaded model marked, to judge whether a switch is worth it.
 - **Limits and cloud:** queue limits, the cloud order and skip list (models skipped after 404/410/429).
-- **Settings:** local model orders, added servers and a Providers list for servers the queue can use. Use **Add a server** to add one. Added servers appear as chips and in the Chat, Code and Default local model orders.
+- **Hooks:** what makes agents' hooks remind them of the queue, which agents and how often, including coding reminders that fire only while a model good at that job is loaded. Not on the hub's dashboard: reminders follow each machine's own settings.
+- **Settings:** local model orders, added servers and a Providers list for servers the queue can use. Use **Add a server** to add one. Added servers appear as chips and in the Chat, Code and Default local model orders. On the hub's dashboard, Strata and Lemonade show as reached through the GPU PC: change their addresses on the PC's own dashboard.
 
 It refreshes every 4 s while the tab is visible. JSON for scripts: `GET /api/state` (same sign-in rules).
 

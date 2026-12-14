@@ -77,6 +77,12 @@ claude mcp add --transport http model-router-hub http://<hub address>:<hub port>
   --header "Authorization: Bearer <this chat's token>"
 ```
 
+## Reminders for agents
+
+Agents tend to do side jobs themselves mid-task. A small hook reminds them of the queue at the right moment, and never blocks a tool. The files are in the repo's `hooks/` folder, one per agent (Claude Code, Codex, Antigravity, oh-my-pi, OpenCode); the README's "Reminders to use the queue" says where each one goes. Also put `hooks/model-router-first.md` in each agent's global instructions, so the rule is read at the start of every session.
+
+What reminds them is chosen on the dashboard's **Hooks** page (top menu): tick boxes for each trigger (the first four are on by default, the rest are suggestions), which agents get reminded, and how far apart reminders come. Its **Coding** group (new code or test files, big changes, test runs, commit messages, coding subagents) fires only while the loaded model is good enough at that kind of job by AI Model Lab's scores; each box says "ready now" or "quiet now". The **Stats** page lists reminders per caller and per agent: many reminders and few jobs means a chat keeps doing side jobs itself.
+
 ## Caller names
 
 Each job records who submitted it (`who`). It is:
