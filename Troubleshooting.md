@@ -88,7 +88,7 @@ Thinking probably used the whole budget. Resubmit with a larger `max_tokens`, or
 2. The repo needs StrataBot as a **collaborator**, otherwise it can't be requested.
 3. Strata must be up. Check `strata-gate status` on your PC: is Strata `down` or `switching`? A /v1 call waits up to 300 s for a turn, then gets 503.
 4. The `ai-git-bot` container must be running. Check its logs read-only. Restart it only if you run it.
-5. Batch jobs never show its work. Look at the dashboard's Strata activity box or `strata-gate status` for "AI Gitbot".
+5. Batch jobs never show its work. Look at the **Strata** tab of the dashboard's Activity box or `strata-gate status` for "AI Gitbot".
 
 ## Dashboard won't open or sign-in loops
 

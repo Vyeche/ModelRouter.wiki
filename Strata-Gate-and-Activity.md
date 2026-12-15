@@ -48,7 +48,7 @@ strata-gate status
 
 The same summary shows elsewhere:
 - `model-router batch list` and the MCP `queue` tool start with one line: "Strata: busy, used by …; in line: … Jobs here wait their turn." (or "Strata: free, nobody using it.").
-- The dashboard header shows "In use by …", and the **Strata activity** box lists using / in line / recent turns. See [Dashboard](Dashboard).
+- The dashboard header shows "In use by …", and the **Activity** box's **Strata** tab lists using / in line / recent turns. See [Dashboard](Dashboard).
 - A batch job row says when it's in line, e.g. "In line for Strata, behind AI Gitbot".
 
 ## History
@@ -64,7 +64,7 @@ Gitea PR (StrataBot requested as reviewer, or "@StrataBot" in a comment)
   → strata-gate job turn ("AI Gitbot") → Strata
 ```
 
-- It does **not** use the batch queue, so it never shows as a batch job. It shows in `strata-gate status`, the dashboard's Strata activity box, and the `queue` Strata line.
+- It does **not** use the batch queue, so it never shows as a batch job. It shows in `strata-gate status`, the **Strata** tab of the dashboard's Activity box, and the `queue` Strata line.
 - It waits its turn like everyone. In a test the bot held Strata 16–17 s; a batch job submitted meanwhile showed "in line" and got Strata the second the bot was done.
 - strata-relay: each caller has its own token (only a hash is stored on your PC); only listed tailnet addresses are allowed; `max_tokens` capped (4000 on /v1); a /v1 call waits up to 300 s for a turn, then gets 503 (never a hang). There is no route that switches or stops models.
 - The bot reviews only when StrataBot is a requested reviewer or is @mentioned. New PRs and pushes don't trigger it. The repo needs StrataBot as a collaborator before it can be requested.

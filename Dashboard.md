@@ -1,6 +1,10 @@
 # Dashboard
 
-The page is titled **Model Router**. A web page that shows the batch queue and who is using Strata. Source: `dashboard.py`. Standard library only. It never switches models. (The page layout may change; what it shows and the commands below stay the same.)
+The page is titled **Model Router**. A web page that shows the batch queue and who is using Strata. Source: `dashboard.py`. Standard library only. It never switches models.
+
+The pictures here use made-up jobs.
+
+![The Queue page: Activity, This PC and Limits in a row on top, the jobs below](images/queue.png)
 
 ## Open it
 
@@ -45,11 +49,13 @@ Run a copy by hand (for testing, on another port): `python3 -I dashboard.py --po
 ## What it shows
 
 - **Which dashboard:** a badge by the title says **This PC** on a PC's own dashboard and **Hub server** on the hub's (see [Hub and Other Machines](Hub-and-Other-Machines)). The browser tab's name says the same.
-- **Servers page:** every server the queue can use, grouped by machine: Strata and Lemonade with their readings, added servers, and what each is running. On the hub it lists each machine from its last report, with when it was last seen.
+- **Servers page:** four big numbers (servers on, jobs working, waiting, done in 24 hours), this machine's last hour as four charts (processor, memory, graphics memory, graphics card), then a card for each server: a light and a word for its state, its model, the others it has, and its jobs per hour over a day. The Ollama box and added servers also show whether they answered in the last hour. The Strata maintenance switch is at the bottom. On the hub, each machine that dials in has a card too, with when it was last seen. See [The Servers page](#the-servers-page).
 - **Queue tab count:** the Queue tab shows how many jobs are waiting or running, on every view.
-- **Marks:** a card on the Queue view with each model's average mark by kind of job, and a Marks section on the Stats page for the chosen range (good, mixed and poor; the reasons given; each model by kind of job).
+- **Marks:** on the Stats page: good, mixed and poor for the chosen range, the reasons given, and each model by kind of job. A model held back by poor marks shows there whatever range is picked.
 - **Header:** what Strata, Lemonade, the Ollama box and cloud have loaded, plus chips for added servers and a **Local only** switch. While anyone holds a strata-gate turn, it shows "In use by …". **Spare servers** is off by default; when on, added local servers can help run chat and code jobs.
-- **Strata activity:** who is using Strata now (any gate turn: batch jobs, AI Git Bot and other strata-relay callers, model switches), who is in line or waiting, and the last 15 turns that ended (how long each took, or why it gave up). See [Strata Gate and Activity](Strata-Gate-and-Activity).
+- **Activity:** a tab for each server you have, with a status light, its state in words and its last hour as a chart. Strata's tab shows everyone who used it through the gate (batch jobs, relay callers, model switches), who is in line, and the recent turns. The other tabs can only show this queue's own jobs, and say so. See [Strata Gate and Activity](Strata-Gate-and-Activity).
+- **This PC:** memory, graphics memory, processor and graphics card right now. **Limits** is beside it: the main three, with the rest one press away. **Fold** shrinks the whole row to one line, and the browser remembers that.
+- **Sounds** (top right, off by default, kept for that browser): a soft note when a job finishes, another for a failed one, and a chime when the queue is empty. Browsers stay silent until you have clicked the page once.
 - **Live progress:** jobs running on Strata, in the cloud, and on added servers show what they are doing (reading the prompt, thinking, or writing), with tokens and speed.
 - **Jobs** (tabs: waiting and running, finished, all). Each row has a bold **Local** (green) or **Cloud** (orange) label, and:
   - the one-line description (the submitter's own words; the start of the prompt, dimmer, if none was given);
@@ -61,7 +67,32 @@ Run a copy by hand (for testing, on another port): `python3 -I dashboard.py --po
 - **Hooks:** what makes agents' hooks remind them of the queue, which agents and how often, including coding reminders that fire only while a model good at that job is loaded. Not on the hub's dashboard: reminders follow each machine's own settings.
 - **Settings:** local model orders, added servers and a Providers list for servers the queue can use. Use **Add a server** to add one. Added servers appear as chips and in the Chat, Code and Default local model orders. On the hub's dashboard, Strata and Lemonade show as reached through the GPU PC: change their addresses on the PC's own dashboard.
 
-It refreshes every 4 s while the tab is visible. JSON for scripts: `GET /api/state` (same sign-in rules).
+It refreshes every 4 s while the tab is visible, and about every 16 s in the background. JSON for scripts: `GET /api/state` (same sign-in rules).
+
+On a phone the server tabs are dots, and a swipe goes to the next one:
+
+![The Queue page on a phone](images/queue-phone.png)
+
+![The Stats page](images/stats.png)
+
+## The Servers page
+
+![The Servers page: this PC's last hour as charts, then a card for each server](images/servers.png)
+
+| Light | Meaning |
+|---|---|
+| green | ready |
+| orange, pulsing | working on a job |
+| red diamond | not answering |
+| hollow ring | off |
+
+- The last hour is kept in memory only, so it starts empty after the dashboard restarts.
+- For it, the dashboard asks each added server that is switched on for its model list about every two minutes. It never loads a model. A server that is switched off is never asked.
+- "More models on it" lists what else the server has. LM Studio also says which are loaded. For a server that doesn't say, the page doesn't guess. Strata's and Lemonade's are the ones with test scores on this machine.
+
+On a phone:
+
+![The Servers page on a phone](images/servers-phone.png)
 
 ## Buttons
 

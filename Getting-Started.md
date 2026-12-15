@@ -27,7 +27,7 @@ A fresh install works without Strata. Jobs can run on added servers, an Ollama b
 | Local / Cloud labels | Works | Each job row shows **Local** or **Cloud**. |
 | Live progress on added servers | Works | Shows thinking or writing, tokens, and speed. |
 | Strata jobs | Does not work | Needs Strata and `strata-gate`. |
-| Strata activity | Does not work | Needs Strata. |
+| Strata's tab in the Activity box | Not shown | Needs Strata. Every server you do have gets its own tab. |
 | Lemonade turns | Does not work | The turn puts Strata’s model back. |
 | Read-only tools jobs | Does not work | Tools are Strata only. |
 
